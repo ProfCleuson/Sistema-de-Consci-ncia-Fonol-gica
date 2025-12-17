@@ -1,0 +1,1030 @@
+/* ============================================
+   SISTEMA DE CONSCIÊNCIA FONOLÓGICA - ESTILOS
+   ============================================ */
+
+/* RESET E ESTILOS GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color:  transparent;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:  linear-gradient(135deg, #e6f7ff 0%, #cce7ff 100%);
+    color: #333;
+    min-height: 100vh;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* CONTAINER PRINCIPAL */
+.app-container {
+    width: 100%;
+    max-width: 900px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 102, 204, 0.15);
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+/* CABEÇALHO */
+.header {
+    background: linear-gradient(to right, #0066cc, #3399ff);
+    color: white;
+    padding: 18px 12px;
+    text-align:  center;
+    position: relative;
+}
+
+.header h1 {
+    font-size: 1.6rem;
+    margin-bottom: 5px;
+    font-weight:  700;
+    padding-right: 60px;
+}
+
+.header p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    line-height: 1.3;
+}
+
+/* BOTÃO PROFESSOR NO CABEÇALHO */
+.teacher-btn {
+    position: absolute;
+    top: 18px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid white;
+    color: white;
+    border-radius: 50px;
+    padding: 8px 15px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s;
+    z-index: 10;
+}
+
+.teacher-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* SELEÇÃO DE FASE */
+.phase-selector {
+    display: flex;
+    background: #e6f2ff;
+    padding: 8px;
+    border-radius: 12px;
+    margin:  12px;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.phase-selector::-webkit-scrollbar {
+    display: none;
+}
+
+.phase-btn {
+    flex: 0 0 auto;
+    min-width: 100px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 10px;
+    background: white;
+    color: #3399ff;
+    font-weight: 600;
+    cursor:  pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85rem;
+}
+
+.phase-btn.active {
+    background: linear-gradient(to right, #0066cc, #3399ff);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 102, 204, 0.2);
+}
+
+.phase-btn i {
+    font-size: 1rem;
+}
+
+.phase-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.phase-info {
+    background: #f0f9ff;
+    padding: 10px 15px;
+    border-radius:  12px;
+    margin: 0 12px 15px;
+    border-left: 4px solid #0066cc;
+    font-size: 0.95rem;
+    color: #0066cc;
+    line-height: 1.4;
+}
+
+/* ÁREA DE JOGO (CRIANÇAS) */
+.game-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 12px;
+}
+
+/* CONTÊINER DA IMAGEM */
+.image-container {
+    width: 100%;
+    max-width: 280px;
+    height: 250px;
+    border-radius:  16px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #f0f9ff, #e6f2ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #4da6ff;
+    box-shadow: 0 6px 15px rgba(77, 166, 255, 0.2);
+}
+
+.image-container img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.placeholder-image {
+    text-align: center;
+    color: #99ccff;
+    padding: 20px;
+}
+
+.placeholder-image i {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* CONTADOR DE SÍLABAS */
+.syllable-counter {
+    background: #f0f9ff;
+    padding:  15px;
+    border-radius:  16px;
+    width: 100%;
+    max-width: 500px;
+    border: 3px solid #4da6ff;
+}
+
+.syllable-counter h3 {
+    text-align: center;
+    color: #0066cc;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+/* GRADE DE SÍLABAS */
+.syllable-grid {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap:  wrap;
+}
+
+.syllable-box {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    background: white;
+    border: 3px solid #3399ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    touch-action: manipulation;
+    flex-shrink: 0;
+}
+
+.syllable-box:active {
+    transform: scale(0.95);
+}
+
+.syllable-box.selected {
+    background: #e6f2ff;
+    border-color: #0066cc;
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 102, 204, 0.2);
+}
+
+.syllable-dot {
+    width: 35px;
+    height: 35px;
+    border-radius:  50%;
+    background: linear-gradient(145deg, #0066ff, #3399ff);
+    display: none;
+    box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.5), 0 2px 5px rgba(0, 0, 255, 0.3);
+}
+
+.syllable-box.selected .syllable-dot {
+    display: block;
+}
+
+/* FASE 2:  FONEMAS */
+.phoneme-area {
+    display: none;
+    padding: 15px;
+    text-align: center;
+    width: 100%;
+}
+
+.phase-2 .phoneme-area {
+    display: block;
+}
+
+.phoneme-container {
+    background: #f0f9ff;
+    padding: 20px;
+    border-radius:  16px;
+    border: 3px solid #4da6ff;
+    margin-bottom: 20px;
+}
+
+.phoneme-instruction {
+    color: #0066cc;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.phoneme-inputs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+    padding: 0 5px;
+}
+
+.phoneme-input {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #3399ff;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    text-align: center;
+    font-weight: 800;
+    color: #0066cc;
+    background: white;
+    text-transform: uppercase;
+    touch-action: manipulation;
+}
+
+.phoneme-input.correct {
+    background: #d9f2d9;
+    border-color:  #00cc66;
+    color: #006600;
+}
+
+.phoneme-input.incorrect {
+    background: #ffe6e6;
+    border-color: #ff6666;
+    color: #cc0000;
+}
+
+.phoneme-hint {
+    font-size: 1rem;
+    color: #3399ff;
+    margin-top: 10px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* FASE 3: ESCREVER PALAVRA */
+.write-area {
+    display: none;
+    padding: 15px;
+    text-align: center;
+    width: 100%;
+}
+
+.phase-3 .write-area {
+    display: block;
+}
+
+.write-container {
+    background: #f0f9ff;
+    padding: 20px;
+    border-radius: 16px;
+    border: 3px solid #4da6ff;
+    margin-bottom: 20px;
+}
+
+.write-instruction {
+    color: #0066cc;
+    font-size:  1.1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.word-input-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.word-input {
+    width: 100%;
+    max-width: 300px;
+    padding: 15px;
+    border: 3px solid #3399ff;
+    border-radius: 12px;
+    font-size:  1.5rem;
+    text-align: center;
+    font-weight: 700;
+    color: #0066cc;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    touch-action: manipulation;
+}
+
+.word-input.correct {
+    background: #d9f2d9;
+    border-color: #00cc66;
+    color: #006600;
+}
+
+.word-input.incorrect {
+    background: #ffe6e6;
+    border-color: #ff6666;
+    color: #cc0000;
+}
+
+.hint-area {
+    background: #e6f2ff;
+    padding: 12px;
+    border-radius:  10px;
+    margin-top: 15px;
+}
+
+.hint-text {
+    color: #3399ff;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.hint-button {
+    background: #ff9900;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius:  8px;
+    font-weight: 600;
+    cursor:  pointer;
+    margin-top: 10px;
+    transition: all 0.3s;
+    width: 100%;
+    max-width: 200px;
+    font-size: 0.95rem;
+}
+
+.hint-button:hover {
+    background:  #e68a00;
+}
+
+/* CONTROLES DO JOGO */
+.game-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.game-btn {
+    padding: 14px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 140px;
+    max-width: 180px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    touch-action: manipulation;
+}
+
+.game-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.btn-check {
+    background: linear-gradient(to right, #00cc66, #00b359);
+    color: white;
+}
+
+.btn-retry {
+    background: linear-gradient(to right, #ff9900, #e68a00);
+    color: white;
+}
+
+.btn-next {
+    background: linear-gradient(to right, #9966ff, #884de0);
+    color: white;
+}
+
+/* FEEDBACK */
+.feedback {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 700;
+    width: 100%;
+    max-width: 500px;
+    display: none;
+    animation: fadeIn 0.5s ease;
+    line-height: 1.4;
+}
+
+.feedback.success {
+    background: linear-gradient(to right, #d9f2d9, #c4e8c4);
+    color: #006600;
+    border: 2px solid #00cc66;
+    display: block;
+}
+
+.feedback.error {
+    background: linear-gradient(to right, #ffe6e6, #ffd9d9);
+    color: #cc0000;
+    border:  2px solid #ff6666;
+    display: block;
+}
+
+.word-result {
+    font-size: 1.8rem;
+    color: #0066cc;
+    font-weight: 800;
+    margin:  12px 0;
+    letter-spacing: 2px;
+    word-break: break-word;
+}
+
+.syllable-separator {
+    color: #ff9900;
+    margin: 0 3px;
+    font-weight: 800;
+}
+
+/* ESTATÍSTICAS (SOMENTE PROFESSOR) */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    background: #f0f9ff;
+    padding: 15px 12px;
+    border-radius:  12px;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 500px;
+    border: 2px solid #b3e0ff;
+    display: none;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.teacher-mode .stats {
+    display: flex;
+}
+
+.stat-item {
+    text-align: center;
+    flex: 1;
+    min-width: 70px;
+}
+
+.stat-value {
+    font-size:  1.8rem;
+    font-weight:  800;
+    color: #0066cc;
+    line-height: 1;
+}
+
+.stat-label {
+    color: #3399ff;
+    font-size: 0.8rem;
+    margin-top: 3px;
+    font-weight: 600;
+}
+
+/* MODAL DE SENHA PROFESSOR */
+.password-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom:  0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 15px;
+}
+
+.password-box {
+    background: white;
+    padding: 25px 20px;
+    border-radius:  18px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.password-box h3 {
+    color: #0066cc;
+    margin-bottom: 15px;
+    font-size:  1.3rem;
+}
+
+.password-input {
+    width: 100%;
+    padding: 12px;
+    border: 3px solid #3399ff;
+    border-radius: 10px;
+    font-size:  1.1rem;
+    text-align:  center;
+    margin-bottom: 15px;
+    color: #0066cc;
+}
+
+.password-btn {
+    padding: 12px 25px;
+    background: linear-gradient(to right, #00cc66, #00b359);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* ÁREA DO PROFESSOR */
+.teacher-area {
+    display: none;
+    padding: 15px 12px;
+    animation: fadeIn 0.5s ease;
+}
+
+.teacher-mode .teacher-area {
+    display: block;
+}
+
+.teacher-mode .game-area {
+    display: none;
+}
+
+/* ABAS DO PROFESSOR */
+.teacher-tabs {
+    display: flex;
+    background: #f0f9ff;
+    border-bottom: 2px solid #cce7ff;
+    flex-wrap: wrap;
+    border-radius: 10px 10px 0 0;
+    overflow: hidden;
+}
+
+.teacher-tab {
+    flex: 1;
+    min-width: 100px;
+    padding: 14px 8px;
+    background: none;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #3399ff;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.teacher-tab.active {
+    color: #0066cc;
+    background: white;
+}
+
+.teacher-tab i {
+    font-size: 0.9rem;
+}
+
+.teacher-tab-content {
+    display: none;
+    padding: 20px 15px;
+    background: white;
+    border-radius: 0 0 10px 10px;
+}
+
+.teacher-tab-content.active {
+    display: block;
+}
+
+/* SEÇÃO DE ADICIONAR PALAVRA */
+.add-section {
+    background: #f0f9ff;
+    padding: 20px 15px;
+    border-radius:  16px;
+    border: 3px dashed #4da6ff;
+}
+
+.add-section h3 {
+    color: #0066cc;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* FORMULÁRIO */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #0066cc;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 3px solid #3399ff;
+    border-radius: 10px;
+    font-size: 1rem;
+    color: #0066cc;
+    background: white;
+}
+
+/* UPLOAD DE IMAGEM */
+.upload-area {
+    border: 3px dashed #3399ff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.upload-area:hover {
+    background: #f0f9ff;
+}
+
+.upload-area i {
+    font-size: 2.5rem;
+    color: #3399ff;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* PRÉVIA DA IMAGEM */
+.image-preview {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.preview-img {
+    max-width: 180px;
+    max-height:  180px;
+    border-radius: 10px;
+    border: 3px solid #3399ff;
+    margin:  0 auto;
+    display: block;
+}
+
+/* EDITOR DE SÍLABAS */
+.syllable-editor {
+    background: white;
+    padding: 15px;
+    border-radius:  12px;
+    border: 3px solid #3399ff;
+    margin-top: 20px;
+}
+
+.syllable-editor h4 {
+    color: #0066cc;
+    margin-bottom: 12px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.syllable-inputs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+    padding: 0 5px;
+}
+
+.syllable-input {
+    width: 65px;
+    height: 50px;
+    border: 3px solid #3399ff;
+    border-radius: 8px;
+    font-size:  1.3rem;
+    font-weight: 800;
+    text-align: center;
+    color: #0066cc;
+    background: #f0f9ff;
+    text-transform: uppercase;
+    touch-action: manipulation;
+}
+
+.syllable-input-separator {
+    font-size: 1.5rem;
+    color: #ff9900;
+    font-weight: 800;
+    margin: 0 3px;
+}
+
+.syllable-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.syllable-control-btn {
+    padding: 10px 15px;
+    background: #3399ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 1;
+    max-width: 160px;
+}
+
+.add-syllable {
+    background: #00cc66;
+}
+
+.remove-syllable {
+    background:  #ff6666;
+}
+
+/* PREVIEW DA PALAVRA */
+.word-preview {
+    text-align: center;
+    margin-top: 15px;
+    padding: 12px;
+    background: #f0f9ff;
+    border-radius: 10px;
+    border: 2px solid #b3e0ff;
+}
+
+.word-preview h4 {
+    color: #0066cc;
+    margin-bottom: 8px;
+    font-size:  1.1rem;
+}
+
+.preview-word {
+    font-size: 1.7rem;
+    color: #0066cc;
+    font-weight: 800;
+    letter-spacing: 1px;
+    word-break: break-word;
+}
+
+/* BOTÕES DE AÇÃO */
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.action-btn {
+    padding: 14px 20px;
+    font-size:  1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 150px;
+    transition: all 0.3s;
+    flex: 1;
+    max-width: 200px;
+}
+
+.action-btn:active {
+    transform: translateY(2px);
+}
+
+.save-btn {
+    background: linear-gradient(to right, #00cc66, #00b359);
+    color: white;
+}
+
+.clear-btn {
+    background: linear-gradient(to right, #ff9900, #e68a00);
+    color: white;
+}
+
+/* BANCO DE PALAVRAS */
+.bank-section {
+    margin-top: 20px;
+}
+
+.bank-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom:  15px;
+}
+
+.search-box {
+    width: 100%;
+    padding:  10px 12px;
+    border: 3px solid #3399ff;
+    border-radius: 10px;
+    font-size:  0.95rem;
+    color: #0066cc;
+}
+
+/* LISTA DE PALAVRAS */
+.words-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top:  15px;
+}
+
+.word-card {
+    background: #f0f9ff;
+    border-radius: 12px;
+    padding: 12px;
+    border: 3px solid #b3e0ff;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.word-card img {
+    width: 100%;
+    height: 90px;
+    object-fit:  cover;
+    border-radius:  8px;
+    margin-bottom: 10px;
+}
+
+.word-card .word {
+    font-weight: 800;
+    color:  #0066cc;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.word-card .syllables {
+    color: #3399ff;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.word-card .category {
+    display: inline-block;
+    background: #e6f2ff;
+    color: #0066cc;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size:  0.75rem;
+    margin-top: 5px;
+}
+
+.word-actions {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 4px;
+}
+
+.word-action-btn {
+    width: 28px;
+    height: 28px;
+    border-radius:  50%;
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+
+.edit-btn {
+    background: #3399ff;
+}
+
+.delete-btn {
+    background: #ff6666;
+}
+
+.use-btn {
+    background: #00cc66;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* ANIMAÇÕES */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform:  translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* LOADING E MENSAGENS */
+.loading {
+    text-align: center;
+    padding: 20px;
+    color: #3399ff;
+}
+
+.error-message {
+    background: #ffe6e6;
+    color: #cc0000;
+    padding: 15px;
+    border-radius:  10px;
+    margin:  10px 0;
+    border: 2px solid #ff6666;
+}

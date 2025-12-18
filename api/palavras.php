@@ -30,19 +30,19 @@ switch($method) {
         break;
 }
 
-// Buscar todas as palavras
 function getPalavras($db) {
     $fase = isset($_GET['fase']) ? $_GET['fase'] : null;
     $categoria = isset($_GET['categoria']) ? $_GET['categoria'] : null;
     $id = isset($_GET['id']) ? $_GET['id'] : null;
 
+    // Seleciona as colunas explicitamente para evitar conflitos
     $query = "SELECT p.*, GROUP_CONCAT(s.silaba ORDER BY s.posicao SEPARATOR '-') as silabas_texto
               FROM palavras p
               LEFT JOIN silabas s ON p.id = s.palavra_id";
 
     $conditions = [];
     if ($id) $conditions[] = "p.id = :id";
-    if ($fase) $conditions[] = "p. fase = :fase";
+    if ($fase) $conditions[] = "p.fase = :fase";
     if ($categoria) $conditions[] = "p.categoria = :categoria";
 
     if (count($conditions) > 0) {
@@ -58,11 +58,11 @@ function getPalavras($db) {
     if ($categoria) $stmt->bindParam(':categoria', $categoria);
 
     $stmt->execute();
-    $palavras = $stmt->fetchAll();
+    $palavras = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     // Buscar sílabas separadas para cada palavra
     foreach ($palavras as &$palavra) {
-        $stmt_silabas = $db->prepare("SELECT silaba FROM silabas WHERE palavra_id = ?  ORDER BY posicao");
+        $stmt_silabas = $db->prepare("SELECT silaba FROM silabas WHERE palavra_id = ? ORDER BY posicao");
         $stmt_silabas->execute([$palavra['id']]);
         $palavra['silabas'] = $stmt_silabas->fetchAll(PDO::FETCH_COLUMN);
     }
@@ -70,11 +70,10 @@ function getPalavras($db) {
     echo json_encode($palavras);
 }
 
-// Criar nova palavra
 function createPalavra($db) {
     $data = json_decode(file_get_contents("php://input"), true);
 
-    if (!isset($data['palavra']) || !isset($data['fase']) || !isset($data['silabas'])) {
+    if (!isset($data['palavra']) || !isset($data['silabas'])) {
         http_response_code(400);
         echo json_encode(['message' => 'Dados incompletos']);
         return;
@@ -83,17 +82,25 @@ function createPalavra($db) {
     try {
         $db->beginTransaction();
 
+        // CORREÇÃO: Removidos os espaços em ": fase" e ": imagem_base64"
         $query = "INSERT INTO palavras (palavra, categoria, fase, num_silabas, imagem_url, imagem_base64) 
-                  VALUES (:palavra, :categoria, : fase, :num_silabas, :imagem_url, : imagem_base64)";
+                  VALUES (:palavra, :categoria, :fase, :num_silabas, :imagem_url, :imagem_base64)";
 
         $stmt = $db->prepare($query);
-        $stmt->bindParam(':palavra', $data['palavra']);
-        $stmt->bindParam(':categoria', $data['categoria']);
-        $stmt->bindParam(': fase', $data['fase']);
+
+        $palavra = $data['palavra'];
+        $categoria = isset($data['categoria']) ? $data['categoria'] : 'Geral';
+        $fase = isset($data['fase']) ? $data['fase'] : 1;
         $num_silabas = count($data['silabas']);
+        $imagem_url = isset($data['imagem_url']) ? $data['imagem_url'] : '';
+        $imagem_base64 = isset($data['imagem_base64']) ? $data['imagem_base64'] : '';
+
+        $stmt->bindParam(':palavra', $palavra);
+        $stmt->bindParam(':categoria', $categoria);
+        $stmt->bindParam(':fase', $fase);
         $stmt->bindParam(':num_silabas', $num_silabas);
-        $stmt->bindParam(':imagem_url', $data['imagem_url']);
-        $stmt->bindParam(':imagem_base64', $data['imagem_base64']);
+        $stmt->bindParam(':imagem_url', $imagem_url);
+        $stmt->bindParam(':imagem_base64', $imagem_base64);
 
         $stmt->execute();
         $palavra_id = $db->lastInsertId();
@@ -109,18 +116,14 @@ function createPalavra($db) {
         $db->commit();
 
         http_response_code(201);
-        echo json_encode([
-            'message' => 'Palavra criada com sucesso',
-            'id' => $palavra_id
-        ]);
+        echo json_encode(['message' => 'Palavra criada com sucesso', 'id' => $palavra_id]);
     } catch (Exception $e) {
         $db->rollBack();
         http_response_code(500);
-        echo json_encode(['message' => 'Erro ao criar palavra:  ' . $e->getMessage()]);
+        echo json_encode(['message' => 'Erro ao criar palavra: ' . $e->getMessage()]);
     }
 }
 
-// Atualizar palavra
 function updatePalavra($db) {
     $data = json_decode(file_get_contents("php://input"), true);
 
@@ -133,37 +136,45 @@ function updatePalavra($db) {
     try {
         $db->beginTransaction();
 
+        // CORREÇÃO: Removidos espaços extras nos placeholders
         $query = "UPDATE palavras SET 
                   palavra = :palavra, 
                   categoria = :categoria, 
-                  fase = : fase, 
+                  fase = :fase, 
                   num_silabas = :num_silabas, 
                   imagem_url = :imagem_url,
                   imagem_base64 = :imagem_base64
                   WHERE id = :id";
 
         $stmt = $db->prepare($query);
-        $stmt->bindParam(':id', $data['id']);
-        $stmt->bindParam(':palavra', $data['palavra']);
-        $stmt->bindParam(':categoria', $data['categoria']);
-        $stmt->bindParam(':fase', $data['fase']);
+
+        $id = $data['id'];
+        $palavra = $data['palavra'];
+        $categoria = isset($data['categoria']) ? $data['categoria'] : 'Geral';
+        $fase = isset($data['fase']) ? $data['fase'] : 1;
         $num_silabas = count($data['silabas']);
+        $imagem_url = isset($data['imagem_url']) ? $data['imagem_url'] : '';
+        $imagem_base64 = isset($data['imagem_base64']) ? $data['imagem_base64'] : '';
+
+        $stmt->bindParam(':id', $id);
+        $stmt->bindParam(':palavra', $palavra);
+        $stmt->bindParam(':categoria', $categoria);
+        $stmt->bindParam(':fase', $fase);
         $stmt->bindParam(':num_silabas', $num_silabas);
-        $stmt->bindParam(':imagem_url', $data['imagem_url']);
-        $stmt->bindParam(':imagem_base64', $data['imagem_base64']);
+        $stmt->bindParam(':imagem_url', $imagem_url);
+        $stmt->bindParam(':imagem_base64', $imagem_base64);
 
         $stmt->execute();
 
-        // Deletar sílabas antigas
-        $stmt_delete = $db->prepare("DELETE FROM silabas WHERE palavra_id = ? ");
-        $stmt_delete->execute([$data['id']]);
+        // Atualizar sílabas (Deletar antigas e inserir novas)
+        $stmt_delete = $db->prepare("DELETE FROM silabas WHERE palavra_id = ?");
+        $stmt_delete->execute([$id]);
 
-        // Inserir novas sílabas
         $query_silabas = "INSERT INTO silabas (palavra_id, silaba, posicao) VALUES (?, ?, ?)";
         $stmt_silabas = $db->prepare($query_silabas);
 
         foreach ($data['silabas'] as $index => $silaba) {
-            $stmt_silabas->execute([$data['id'], $silaba, $index + 1]);
+            $stmt_silabas->execute([$id, $silaba, $index + 1]);
         }
 
         $db->commit();
@@ -172,11 +183,10 @@ function updatePalavra($db) {
     } catch (Exception $e) {
         $db->rollBack();
         http_response_code(500);
-        echo json_encode(['message' => 'Erro ao atualizar palavra: ' .  $e->getMessage()]);
+        echo json_encode(['message' => 'Erro ao atualizar palavra: ' . $e->getMessage()]);
     }
 }
 
-// Deletar palavra
 function deletePalavra($db) {
     $id = isset($_GET['id']) ? $_GET['id'] : null;
 
@@ -187,17 +197,20 @@ function deletePalavra($db) {
     }
 
     try {
-        $query = "DELETE FROM palavras WHERE id = ? ";
-        $stmt = $db->prepare($query);
-        $stmt->execute([$id]);
+        // FK constraint usually handles cascading, but let's be safe
+        $db->beginTransaction();
 
-        if ($stmt->rowCount() > 0) {
-            echo json_encode(['message' => 'Palavra deletada com sucesso']);
-        } else {
-            http_response_code(404);
-            echo json_encode(['message' => 'Palavra não encontrada']);
-        }
+        $stmt1 = $db->prepare("DELETE FROM silabas WHERE palavra_id = ?");
+        $stmt1->execute([$id]);
+
+        $stmt2 = $db->prepare("DELETE FROM palavras WHERE id = ?");
+        $stmt2->execute([$id]);
+
+        $db->commit();
+        echo json_encode(['message' => 'Palavra deletada com sucesso']);
+
     } catch (Exception $e) {
+        $db->rollBack();
         http_response_code(500);
         echo json_encode(['message' => 'Erro ao deletar palavra: ' . $e->getMessage()]);
     }

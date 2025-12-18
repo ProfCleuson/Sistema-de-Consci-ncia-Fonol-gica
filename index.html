@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Sistema de Consciência Fonológica</title>
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -15,214 +13,233 @@
     <div class="password-box">
         <h3><i class="fas fa-lock"></i> Área do Professor</h3>
         <p style="color: #666; margin-bottom: 20px;">Digite a senha para acessar as configurações:</p>
-        <input type="password" id="teacherPassword" class="password-input" placeholder="Digite a senha">
-        <button onclick="checkTeacherPassword()" class="password-btn">Acessar Área do Professor</button>
-        <button onclick="toggleTeacherMode()" style="margin-top:15px; background:none; border:none; color:#666; cursor:pointer;">Cancelar</button>
+        <input type="password" id="passwordInput" class="password-input" placeholder="Digite a senha">
+        <button id="passwordSubmit" class="password-btn">Acessar Área do Professor</button>
+        <button id="passwordCancel" style="margin-top: 15px; background: none; border: none; color: #666; cursor: pointer;">Cancelar</button>
     </div>
 </div>
 
 <div class="app-container">
-
     <div class="header">
         <h1><i class="fas fa-language"></i> Consciência Fonológica</h1>
         <p>Desenvolva habilidades de segmentação silábica</p>
-        <button class="teacher-btn" onclick="toggleTeacherMode()">
+        <button class="teacher-btn" id="teacherAccessBtn">
             <i class="fas fa-chalkboard-teacher"></i> Professor
         </button>
     </div>
 
     <div class="phase-selector">
-        <button class="phase-btn active" data-phase="1" onclick="selectPhase(1)">
+        <button class="phase-btn active" data-phase="1">
             <i class="fas fa-sliders-h"></i>
             <span class="phase-name">Quantidade</span>
         </button>
-        <button class="phase-btn" data-phase="2" onclick="selectPhase(2)">
+        <button class="phase-btn" data-phase="2">
             <i class="fas fa-spell-check"></i>
             <span class="phase-name">Fonemas</span>
         </button>
-        <button class="phase-btn" data-phase="3" onclick="selectPhase(3)">
+        <button class="phase-btn" data-phase="3">
             <i class="fas fa-pen-alt"></i>
             <span class="phase-name">Escrever</span>
         </button>
     </div>
 
-    <div class="phase-info" id="phaseInfo">
-        Conte quantas sílabas tem a palavra!
+    <div class="phase-info">
+        <span id="phase-description"><i class="fas fa-info-circle"></i> Clique nos quadrados para marcar quantas sílabas tem a palavra da imagem.</span>
     </div>
 
-    <div class="game-area phase-1" id="gameArea">
-
+    <div class="game-area" id="gameArea">
         <div class="image-container">
-            <div id="imagePlaceholder" class="placeholder-image">
+            <div id="image-placeholder" class="placeholder-image">
                 <i class="fas fa-image"></i>
-                <p>Carregando...</p>
+                <p>Clique em "Próxima" para começar</p>
             </div>
-            <img id="wordImage" src="" alt="Imagem" style="display: none;">
+            <img id="word-image" src="" alt="Imagem da palavra" style="display: none;">
         </div>
 
-        <div class="syllable-counter" id="syllableCounterArea"> <h3>Quantas sílabas?</h3>
-            <div class="syllable-grid" id="syllableGrid"></div>
+        <div class="syllable-counter" id="phase1-area">
+            <h3>Quantas sílabas?</h3>
+            <div class="syllable-grid" id="syllable-grid"></div>
         </div>
 
-        <div class="phoneme-area">
+        <div class="phoneme-area" id="phase2-area" style="display: none;">
             <div class="phoneme-container">
-                <div class="phoneme-instruction">Complete com as letras:</div>
-                <div class="phoneme-inputs" id="phonemeInputs"></div>
+                <div class="phoneme-instruction">Escreva cada letra da palavra:</div>
+                <div class="phoneme-inputs" id="phoneme-inputs"></div>
+                <div class="phoneme-hint" id="phoneme-hint"></div>
             </div>
         </div>
 
-        <div class="write-area">
+        <div class="write-area" id="phase3-area" style="display: none;">
             <div class="write-container">
                 <div class="write-instruction">Escreva a palavra completa:</div>
                 <div class="word-input-container">
-                    <input type="text" class="word-input" id="wordInput" maxlength="20" placeholder="DIGITE AQUI">
+                    <input type="text" class="word-input" id="word-input" maxlength="20" placeholder="Digite aqui...">
                 </div>
                 <div class="hint-area">
-                    <div class="hint-text">Letras: <span id="letterCount">0</span></div>
-                    <button class="hint-button" onclick="showFirstLetter()">
-                        <i class="fas fa-lightbulb"></i> Ver 1ª Letra
+                    <div class="hint-text" id="hint-text">Dica: A palavra tem <span id="hint-syllable-count">0</span> sílaba(s)</div>
+                    <button class="hint-button" id="hint-button">
+                        <i class="fas fa-lightbulb"></i> Mostrar Dica
                     </button>
                 </div>
             </div>
         </div>
 
         <div class="game-controls">
-            <button class="game-btn btn-check" onclick="checkAnswer()">
+            <button class="game-btn btn-check" id="check-btn">
                 <i class="fas fa-check-circle"></i> Conferir
             </button>
-            <button class="game-btn btn-retry" onclick="retryWord()">
+            <button class="game-btn btn-retry" id="retry-btn" style="display: none;">
                 <i class="fas fa-redo"></i> Tentar Novamente
             </button>
-            <button class="game-btn btn-next" onclick="nextWord()">
+            <button class="game-btn btn-next" id="next-btn">
                 <i class="fas fa-forward"></i> Próxima
             </button>
         </div>
 
         <div class="feedback" id="feedback"></div>
 
-        <div class="stats">
+        <div class="stats" id="stats" style="display:none;">
             <div class="stat-item">
-                <div class="stat-value" id="statCorrect">0</div>
+                <div class="stat-value" id="correct-count">0</div>
                 <div class="stat-label">Acertos</div>
             </div>
             <div class="stat-item">
-                <div class="stat-value" id="statWrong">0</div>
-                <div class="stat-label">Erros</div>
+                <div class="stat-value" id="attempt-count">0</div>
+                <div class="stat-label">Tentativas</div>
             </div>
             <div class="stat-item">
-                <div class="stat-value" id="statTotal">0</div>
+                <div class="stat-value" id="total-words-game">0</div>
                 <div class="stat-label">Total</div>
             </div>
         </div>
     </div>
 
     <div class="teacher-area" id="teacherArea">
-
         <div class="teacher-tabs">
-            <button class="teacher-tab active" onclick="switchTab('add')">
+            <button class="teacher-tab active" data-tab="add">
                 <i class="fas fa-plus-circle"></i> Adicionar
             </button>
-            <button class="teacher-tab" onclick="switchTab('bank')">
+            <button class="teacher-tab" data-tab="bank">
                 <i class="fas fa-images"></i> Banco
             </button>
-            <button class="teacher-tab" onclick="switchTab('stats')">
-                <i class="fas fa-chart-bar"></i> Estatísticas
+            <button class="teacher-tab" data-tab="manage">
+                <i class="fas fa-cog"></i> Gerenciar
             </button>
-            <button class="teacher-tab" onclick="toggleTeacherMode()">
+            <button class="teacher-tab" id="exitTeacherBtn">
                 <i class="fas fa-sign-out-alt"></i> Sair
             </button>
         </div>
 
-        <div id="tab-add" class="teacher-tab-content active">
+        <div id="teacher-add" class="teacher-tab-content active">
             <div class="add-section">
                 <h3>Adicionar Nova Palavra</h3>
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Palavra:</label>
-                        <input type="text" id="newWord" placeholder="Ex: PATO">
+                        <label for="teacher-word">Nome da Palavra:</label>
+                        <input type="text" id="teacher-word" placeholder="Ex: Pato" maxlength="20">
                     </div>
                     <div class="form-group">
-                        <label>Categoria:</label>
-                        <select id="newCategory">
-                            <option value="Animais">Animais</option>
-                            <option value="Frutas">Frutas</option>
-                            <option value="Objetos">Objetos</option>
-                            <option value="Escola">Escola</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Fase:</label>
-                        <select id="newPhase">
-                            <option value="1">1 - Sílabas</option>
-                            <option value="2">2 - Fonemas</option>
-                            <option value="3">3 - Escrita</option>
-                        </select>
+                        <label for="teacher-category">Categoria:</label>
+                        <input type="text" id="teacher-category" placeholder="Ex: Animais" maxlength="20">
                     </div>
                 </div>
 
-                <div class="upload-area" onclick="document.getElementById('imageUpload').click()">
+                <div class="upload-area" id="uploadArea">
                     <i class="fas fa-cloud-upload-alt"></i>
-                    <p>Clique para escolher imagem</p>
-                    <input type="file" id="imageUpload" accept="image/*" style="display: none" onchange="previewImage(event)">
+                    <p>Clique aqui para escolher uma imagem</p>
+                    <input type="file" id="teacher-image-input" accept="image/*" style="display: none;">
                 </div>
+
                 <div class="image-preview" id="imagePreview" style="display: none;">
-                    <img id="previewImg" class="preview-img" src="">
+                    <img id="teacher-preview-img" class="preview-img" src="" alt="Prévia">
                 </div>
 
                 <div class="syllable-editor">
-                    <h4>Separar Sílabas</h4>
-                    <div class="syllable-inputs" id="syllableInputs">
-                        <input type="text" class="syllable-input" maxlength="4" placeholder="PA">
-                        <span class="syllable-input-separator">-</span>
-                        <input type="text" class="syllable-input" maxlength="4" placeholder="TO">
-                    </div>
+                    <h4>Separar as sílabas:</h4>
+                    <div class="syllable-inputs" id="syllable-inputs"></div>
                     <div class="syllable-controls">
-                        <button class="syllable-control-btn add-syllable" onclick="addSyllableInput()">+</button>
-                        <button class="syllable-control-btn remove-syllable" onclick="removeSyllableInput()">-</button>
+                        <button class="syllable-control-btn add-syllable" id="addSyllableBtn">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                        <button class="syllable-control-btn remove-syllable" id="removeSyllableBtn">
+                            <i class="fas fa-minus"></i> Remover
+                        </button>
                     </div>
                 </div>
 
                 <div class="word-preview">
-                    <h4>Preview:</h4>
-                    <div class="preview-word" id="previewWord">PA-TO</div>
+                    <h4>Palavra Formada:</h4>
+                    <div class="preview-word" id="previewWord"></div>
+                    <p style="color: #3399ff; margin-top: 10px;">
+                        Sílabas: <span id="previewSyllableCount">0</span> |
+                        Letras: <span id="previewLetterCount">0</span>
+                    </p>
                 </div>
 
                 <div class="action-buttons">
-                    <button class="action-btn save-btn" onclick="saveWord()">Salvar</button>
-                    <button class="action-btn clear-btn" onclick="clearForm()">Limpar</button>
+                    <button class="action-btn save-btn" id="teacher-save-btn">
+                        <i class="fas fa-save"></i> Salvar Palavra
+                    </button>
+                    <button class="action-btn clear-btn" id="teacher-clear-btn">
+                        <i class="fas fa-broom"></i> Limpar
+                    </button>
                 </div>
+
+                <div class="status-message" id="teacher-status"></div>
             </div>
         </div>
 
-        <div id="tab-bank" class="teacher-tab-content">
+        <div id="teacher-bank" class="teacher-tab-content">
             <div class="bank-section">
+                <h3>Banco de Palavras</h3>
                 <div class="bank-header">
-                    <input type="text" class="search-box" id="searchBox" placeholder="Buscar..." onkeyup="filterWords()">
-                    <select id="filterCategory" onchange="filterWords()" style="margin-top: 5px; padding: 10px; width:100%; border: 3px solid #3399ff; border-radius: 10px;">
-                        <option value="">Todas</option>
-                        <option value="Animais">Animais</option>
-                        <option value="Frutas">Frutas</option>
-                    </select>
+                    <input type="text" class="search-box" id="wordSearch" placeholder="Buscar palavra...">
+                    <div style="color: #0066cc; font-weight: 600;">
+                        Total: <span id="totalWordsCount">0</span>
+                    </div>
                 </div>
                 <div class="words-grid" id="wordsGrid"></div>
+                <div class="no-words" id="noWordsMessage" style="display: none;">
+                    Nenhuma palavra encontrada.
+                </div>
             </div>
         </div>
 
-        <div id="tab-stats" class="teacher-tab-content">
-            <div id="statsContent"></div>
+        <div id="teacher-manage" class="teacher-tab-content">
+            <div class="management-section">
+                <h3>Gerenciamento do Sistema</h3>
+                <p style="color: #666; margin-top: 15px;">Backup e Restauração de palavras.</p>
+
+                <div class="management-buttons">
+                    <button class="management-btn export-btn" id="exportDataBtn">
+                        <i class="fas fa-download"></i> Exportar Dados (JSON)
+                    </button>
+                    <button class="management-btn import-btn" id="importDataBtn">
+                        <i class="fas fa-upload"></i> Importar Dados (JSON)
+                    </button>
+                    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+                </div>
+
+                <div style="margin-top: 30px; padding: 20px; background: #e6f2ff; border-radius: 12px; text-align: left;">
+                    <h4 style="color: #0066cc; margin-bottom: 10px;">Sobre o Sistema:</h4>
+                    <ul style="color: #3399ff; line-height: 1.6;">
+                        <li>Versão integrada com Banco de Dados</li>
+                        <li>Imagens salvas automaticamente</li>
+                        <li>Progressão de Fases 1, 2 e 3</li>
+                    </ul>
+                </div>
+            </div>
         </div>
 
     </div>
 </div>
 
 <div class="footer">
-    <p>Sistema Consciência Fonológica 2.0</p>
+    <p>Sistema para desenvolvimento de consciência fonológica • 3 Fases de Aprendizado</p>
 </div>
 
 <script src="js/api-client.js"></script>
-<script src="js/teacher.js"></script>
-<script src="js/app.js"></script>
-
+<script src="js/main.js"></script>
 </body>
 </html>
